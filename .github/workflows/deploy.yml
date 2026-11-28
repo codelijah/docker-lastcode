@@ -1,0 +1,23 @@
+name: Deploy
+
+on:
+  push:
+    branch: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to EC2 via SSH
+        uses: appleboy/ssh-action@
+        with:
+          host: ${{ secret.EC2_HOST }}
+          username: ${{ secret.EC2_USER }}
+          key: ${{ secret.EC2_SSH_KEY }}
+          script: |
+            cd /home/ec2-user/docker-lastcode
+            sudo git pull
+            sudo docker build -t docker-lastcode .
+            sudo docker stop docker-lastcode-conatainer || true
+            sudo docker rm docker-lastcode-container || true 
+            sudo docker run -d -p 80:80 --name docker-lastcode-container docker-lastcode
