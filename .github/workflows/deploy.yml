@@ -11,9 +11,9 @@ jobs:
       - name: Deploy to EC2 via SSH
         uses: appleboy/ssh-action@
         with:
-          host: ${{ secret.EC2_HOST }}
-          username: ${{ secret.EC2_USER }}
-          key: ${{ secret.EC2_SSH_KEY }}
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
           script: |
             cd /home/ec2-user/docker-lastcode
             sudo git pull
